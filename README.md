@@ -1,5 +1,7 @@
 # Aetheris Telemetry
 
+[![aetheris-rs project overview](https://the40thieves.dev/og/card/aetheris-rs.svg?v=glass-1)](https://the40thieves.dev/aetheris-rs/)
+
 Aetheris is a cross-platform machine-telemetry client built with Rust and Tauri.
 It combines standard hardware monitoring with predictive endurance analytics,
 per-process egress attribution, and local LLM inference observability.
