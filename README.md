@@ -151,6 +151,8 @@ data shown depends on how it is launched.
 
 ## Getting Started
 
+For a first check, record the SSD bytes written before and after a local model run. Compare readings from the same device. If SMART data is unavailable, check that the drive supports it and that smartctl can read the device. A missing reading does not mean zero wear.
+
 1. **Install dependencies**
    ```bash
    git clone https://github.com/The-40-Thieves/aetheris-rs.git
