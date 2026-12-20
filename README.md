@@ -6,7 +6,7 @@ Aetheris is a cross-platform machine-telemetry client built with Rust and Tauri.
 It combines standard hardware monitoring with predictive endurance analytics,
 per-process egress attribution, and local LLM inference observability.
 
-[Project page](https://the40thieves.dev/aetheris-rs/) · [Getting started](#getting-started) · [Issues](https://github.com/The-40-Thieves/aetheris-rs/issues)
+[Project page](https://the40thieves.dev/aetheris-rs/) · [Getting started](#getting-started) · [Guides](docs/guides/index.mdx) · [Compare SSD writes](docs/guides/ssd-writes.mdx) · [Issues](https://github.com/The-40-Thieves/aetheris-rs/issues)
 
 > **Honesty note.** Aetheris was refactored to remove features that were
 > previously hardcoded mocks. This README describes what is **implemented and
@@ -140,11 +140,10 @@ container control (start/stop) beyond read-only telemetry.
 
 ## Requirements
 
-To extract the most accurate data (e.g. `smartctl` metrics, `powermetrics` on
-macOS), **run Aetheris with Administrator / root privileges**. Note that some
-sources need elevation (`smartctl`, `powermetrics`, and privileged egress
-attribution of other users' sockets) while `sysinfo`-based stats do not — so the
-data shown depends on how it is launched.
+Start as a normal user. CPU and memory readings through `sysinfo` do not need
+elevation. Some SMART, Apple GPU and cross-user socket readings need additional
+permissions. Check [collector requirements](docs/guides/telemetry.mdx) before
+changing access.
 
 - [Node.js](https://nodejs.org) and [Rust & Cargo](https://rustup.rs/)
 - `smartctl` (SSD endurance), `nvidia-smi` / `rocm-smi` (GPU), `ss` (egress bytes)
@@ -159,8 +158,7 @@ For a first check, record the SSD bytes written before and after a local model r
    cd aetheris-rs
    npm install
    ```
-2. **Run the dev build** (use `sudo -E` on Linux/Mac for SMART/`powermetrics`/
-   full egress attribution)
+2. **Run the dev build**
    ```bash
    npm run dev
    ```

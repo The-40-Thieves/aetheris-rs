@@ -1,0 +1,37 @@
+---
+title: "Telemetry reference"
+description: "Check how often a reading changes, how it is collected and when the app contacts another service."
+---
+
+The Instrument Deck requests a snapshot every second. Some collectors run less often. The times below describe refresh intervals in the app. Collection time and unavailable sources can delay a new result.
+
+## Local readings
+
+| Instrument | Source | Typical refresh |
+| --- | --- | --- |
+| CPU load, memory and network | Operating system through `sysinfo` | Each poll |
+| GPU | `nvidia-smi`, `rocm-smi`, `amd-smi` or Apple `powermetrics` | 30 seconds |
+| Battery health | Battery system interface | 30 seconds |
+| SSD endurance | `smartctl` device reports | 60 seconds |
+| Egress | Platform connection information | 5 seconds |
+| Containers | Docker CLI or Engine API | Background refresh about every 20 seconds |
+| Inventory | Detected applications and toolchains | 5 minutes |
+
+Aetheris writes samples to `aetheris_telemetry.db` in the working directory. Keep this file private. A fresh working directory can start a separate history. The [endurance guide](/ssd-writes) explains why an estimate can change as history accumulates.
+
+## Network attribution
+
+On Linux, the socket view combines open connections with `ss` counters. Connections that close between samples can disappear. An optional Linux eBPF build can count requested send sizes by process. Neither measure gives a billable total. The macOS and Windows views report connections without per-process byte counts.
+
+The app refreshes public AWS and Google address ranges to classify destinations. Rates are estimates. An unknown destination can lack a cost even when traffic is present.
+
+## Additional sources
+
+| Panel | What can leave the machine |
+| --- | --- |
+| GPU · AI proxy | Requests that a client sends to the [configured engine](/local-inference), including prompt content. |
+| Containers | Registry lookups for image digests. An unknown version comparison can mean the registry is unavailable. |
+| DORA · this repo | GitHub Actions queries for a detected GitHub repository. The app can use `GITHUB_TOKEN` or an existing GitHub CLI login. |
+| Model rankings | Requests to the external leaderboard mirror. The pricing reference is static. |
+
+DORA uses local Git history for frequency and lead-time estimates. Failure rates use completed default-branch runs. Recovery time measures the interval from a failure to the next successful run. These figures depend on how closely your workflows reflect releases.

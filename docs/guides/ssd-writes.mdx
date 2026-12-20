@@ -1,0 +1,37 @@
+---
+title: "Compare SSD writes"
+description: "Estimate how much the machine wrote during a workload without confusing the result with remaining drive life."
+---
+
+The **SSD endurance · RUL** instrument shows cumulative writes and an estimated end-of-life date. For a short experiment, compare the write counter. RUL means remaining useful life and describes a much longer trend.
+
+## Confirm the drive
+
+Aetheris uses `smartctl` from smartmontools. If available, list readable devices in the same environment that starts the app.
+
+```bash
+smartctl --scan
+```
+
+Use the device path returned for your drive. For example, on Linux you might inspect a controller with the following command.
+
+```bash
+smartctl -a /dev/nvme0 -j
+```
+
+The app selects the drive with the lowest reported health among entries with an estimate. On a machine with several disks, compare the same device in both raw reports. The display can switch drives and rounds large values.
+
+## Take two readings
+
+1. Wait for background activity to settle. Record the device, time and cumulative writes.
+2. Run a repeatable task, such as loading an already downloaded model and processing one local request.
+3. Wait at least one minute for the SMART cache to refresh. Read the same counter again.
+4. Subtract the first value from the second. Repeat over an idle interval of similar length to estimate background writes.
+
+For an NVMe drive, each `data_units_written` unit represents 512,000 bytes. If the counter rises from 20,000 to 20,250, the difference is **128,000,000 bytes**. The change includes all writers to that drive during the interval. SATA attributes can use different units, so do not apply the NVMe multiplier to them.
+
+## Read an estimate cautiously
+
+Aetheris uses a measured positive write rate once it has at least seven days of suitable history. With less history it uses 50 GiB per day and marks the estimate `est`. The endurance rating can also come from a generic profile. Treat the date as a projection, never a prediction of the exact failure date.
+
+If the display says `no SMART data` or shows a suspicious zero, [check the drive's write attributes](/troubleshooting).

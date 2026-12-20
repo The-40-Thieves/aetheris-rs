@@ -1,0 +1,32 @@
+---
+title: "Measure local inference"
+description: "Connect an existing Ollama or LM Studio client to the loopback proxy and interpret the resulting tokens per second."
+---
+
+The proxy forwards requests to an engine you run separately. It only sees traffic sent through it. Start [Aetheris](/getting-started) and a local engine with a model already available.
+
+<Warning>
+  The proxy listens on `127.0.0.1:3030` without authentication. Keep it local. Requests, including prompts, go to the configured upstream. Check any environment overrides before using private content.
+</Warning>
+
+## Route a single request
+
+Look for `Aetheris AI proxy listening` in the launch terminal. Save the client's original URL, then replace it for one test. Preserve the endpoint after the prefix.
+
+| Engine | Direct request | Through Aetheris |
+| --- | --- | --- |
+| Ollama | `http://127.0.0.1:11434/api/chat` | `http://127.0.0.1:3030/ollama/api/chat` |
+| LM Studio | `http://127.0.0.1:1234/v1/chat/completions` | `http://127.0.0.1:3030/lmstudio/v1/chat/completions` |
+
+If your client appends the endpoint, enter only the base it expects. For example, an OpenAI-compatible client that appends `/chat/completions` uses `http://127.0.0.1:3030/lmstudio/v1`.
+
+For an engine on a different local port, set `AETHERIS_OLLAMA_URL` or `AETHERIS_LMSTUDIO_URL` to the engine origin before launching Aetheris. Keep the client pointed at the proxy.
+
+## Verify a new observation
+
+Note the current observation count. Send a short prompt, let the response finish and look for the count to increase alongside `tok/s`. Earlier observations persist, so an existing value alone cannot confirm the route.
+
+- **Ollama** reports generated tokens and evaluation duration in nanoseconds. Aetheris divides the count by the duration in seconds.
+- **LM Studio** needs a response with `usage.completion_tokens`. Aetheris divides that count by elapsed request time, which can include startup latency.
+
+Compare runs using the same engine, model and request settings. If no sample arrives, [check the response and route](/troubleshooting). Restore the original client URL before closing Aetheris.
