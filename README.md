@@ -6,7 +6,7 @@ Aetheris is a cross-platform machine-telemetry client built with Rust and Tauri.
 It combines standard hardware monitoring with predictive endurance analytics,
 per-process egress attribution, and local LLM inference observability.
 
-[Project page](https://the40thieves.dev/aetheris-rs/) · [Getting started](#getting-started) · [Guides](docs/guides/index.mdx) · [Compare SSD writes](docs/guides/ssd-writes.mdx) · [Issues](https://github.com/The-40-Thieves/aetheris-rs/issues)
+[Project page](https://the40thieves.dev/aetheris-rs/) · [Getting started](#getting-started) · [Guides](https://docs.the40thieves.dev/aetheris-rs) · [Compare SSD writes](https://docs.the40thieves.dev/aetheris-rs/ssd-writes) · [Issues](https://github.com/The-40-Thieves/aetheris-rs/issues)
 
 > **Honesty note.** Aetheris was refactored to remove features that were
 > previously hardcoded mocks. This README describes what is **implemented and
