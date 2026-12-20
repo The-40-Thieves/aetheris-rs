@@ -82,9 +82,11 @@ per-process egress attribution, and local LLM inference observability.
 - **DORA metrics** computed from real `git log` (deploy frequency + lead-time
   proxy) plus **real change-failure-rate and MTTR from the GitHub Actions API**
   when the working directory is a GitHub repo and a token is available
-  (`GITHUB_TOKEN` or the `gh` CLI): CFR = failed / completed default-branch runs,
-  MTTR = median time from a failing run to the next passing run. Falls back to
-  *n/a* (never fabricated) when there's no repo, token, or CI runs.
+  (`GITHUB_TOKEN` or the `gh` CLI). The sample covers up to 100 recent completed
+  runs across all branches, including pull requests. CFR counts failures among
+  successes and failures. MTTR pairs failures with the next success under the
+  same workflow name, even across branches. See [how to interpret these
+  metrics](docs/guides/telemetry.mdx#interpret-the-dora-panel).
 - **Chip Tjmax limits and SaaS pricing** are genuinely static reference data and
   are labelled as such (`as_of` + `source`). Observability-tool pricing is kept
   static on purpose, not for lack of trying: no vendor (Datadog, New Relic,

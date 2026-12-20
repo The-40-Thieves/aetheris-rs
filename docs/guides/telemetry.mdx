@@ -34,4 +34,11 @@ The app refreshes public AWS and Google address ranges to classify destinations.
 | DORA · this repo | GitHub Actions queries for a detected GitHub repository. The app can use `GITHUB_TOKEN` or an existing GitHub CLI login. |
 | Model rankings | Requests to the external leaderboard mirror. The pricing reference is static. |
 
-DORA uses local Git history for frequency and lead-time estimates. Failure rates use completed default-branch runs. Recovery time measures the interval from a failure to the next successful run. These figures depend on how closely your workflows reflect releases.
+## Interpret the DORA panel
+
+Aetheris uses local Git history for frequency and lead-time estimates. For CI metrics it requests up to 100 recent completed GitHub Actions runs across all branches, including pull requests.
+
+- **Failure rate** divides failures by the total number of successful and failed runs. It excludes other conclusions, such as cancellations.
+- **Recovery time** pairs each failure with the next successful run under the same workflow name and reports the median interval between their creation times. Failures without a later success have no recovery interval.
+
+For example, a successful run on a feature branch can end the recovery interval for a failure on the default branch. Check the branch and deployment history before using these figures to assess a production incident.
