@@ -1,0 +1,28 @@
+---
+title: "Aetheris Telemetry"
+sidebarTitle: "Overview"
+description: "Monitor your machine during a local workload and learn which readings depend on hardware, permissions or external services."
+---
+
+Aetheris is a Rust and Tauri desktop app. Its Instrument Deck puts CPU, memory, storage, network and local model readings on one screen. Start with the counters your machine already exposes.
+
+<CardGroup cols={2}>
+  <Card title="Run the desktop app" href="/getting-started" icon="desktop">
+    Check CPU and memory without granting administrator access.
+  </Card>
+  <Card title="Compare SSD writes" href="/ssd-writes" icon="hard-drive">
+    Measure the change in a drive counter before and after a workload.
+  </Card>
+  <Card title="Measure model throughput" href="/local-inference" icon="gauge">
+    Send one inference request through the local proxy.
+  </Card>
+  <Card title="Read the instruments" href="/telemetry" icon="chart-line">
+    Identify the data source, refresh interval and limits of each reading.
+  </Card>
+</CardGroup>
+
+## What the app connects to
+
+Aetheris stores samples in a local SQLite file and starts a loopback proxy. Background jobs can fetch cloud address ranges and external benchmarks, inspect containers and check registry metadata. GitHub metrics can use existing GitHub credentials. Review [data sources](/telemetry) before launching on a restricted network.
+
+[View the source](https://github.com/The-40-Thieves/aetheris-rs) or [troubleshoot a missing reading](/troubleshooting).

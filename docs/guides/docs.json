@@ -1,0 +1,35 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Aetheris",
+  "colors": {
+    "primary": "#B51E33",
+    "light": "#E8C587",
+    "dark": "#805008"
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Start here",
+        "pages": [
+          "index",
+          "getting-started"
+        ]
+      },
+      {
+        "group": "Workflows",
+        "pages": [
+          "ssd-writes",
+          "local-inference"
+        ]
+      },
+      {
+        "group": "Reference",
+        "pages": [
+          "telemetry",
+          "troubleshooting"
+        ]
+      }
+    ]
+  }
+}

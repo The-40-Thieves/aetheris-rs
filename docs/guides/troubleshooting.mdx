@@ -1,0 +1,32 @@
+---
+title: "Troubleshooting"
+description: "Identify missing data, delayed readings and connection errors before changing permissions."
+---
+
+## The desktop window does not start
+
+Run `npm run dev` from the checkout and read the first build error. Check `node --version`, `npm --version` and `cargo --version`. If a webview or compiler library is missing, use the [platform prerequisites](/getting-started).
+
+If the app reports a SQLite initialization error, confirm its working directory is writable. Preserve the existing database before investigating a damaged file.
+
+## The deck shows no SMART data
+
+Check `smartctl --version` and `smartctl --scan` from the account that starts Aetheris. Confirm the device exposes a supported counter. An adapter can hide SMART information. Some devices restrict direct reads.
+
+The parser can return zero when it cannot find a recognized write attribute. A missing reading or an unexpected zero does not establish that a drive is unused. See [Compare SSD writes](/ssd-writes) for a raw counter check.
+
+## The GPU or battery panel is empty
+
+Verify that the machine has the hardware and that the corresponding [collection tool](/telemetry) works in the launch environment. Apple GPU sampling through `powermetrics` can require special privileges. Leave a restricted collector unavailable if you only need ordinary system readings.
+
+## The proxy stays unlinked
+
+- If the terminal reports a bind failure, check whether another application owns port `3030`.
+- If requests return `502`, check that the engine responds at its direct address and confirm the upstream override.
+- If generation succeeds without a new observation, check the [client endpoint](/local-inference) and look for token usage in the completed response. Listing models alone produces no generation sample.
+
+## DORA or container data is unavailable
+
+Local repository statistics need a Git working tree. CI metrics also need readable Actions history. Container readings need a reachable Docker engine. Check each dependency separately before granting any additional access.
+
+For a [bug report](https://github.com/The-40-Thieves/aetheris-rs/issues), include the operating system, app revision, affected panel and a redacted diagnostic. Remove machine names, network addresses, prompts, tokens and database contents.

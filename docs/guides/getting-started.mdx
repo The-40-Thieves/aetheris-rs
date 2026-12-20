@@ -1,0 +1,37 @@
+---
+title: "Run Aetheris"
+description: "Build the Tauri app from source and confirm that live system readings change."
+---
+
+## Prepare the desktop toolchain
+
+Install Git, Node.js with npm, and stable Rust with Cargo. Follow the [Tauri 2 platform prerequisites](https://v2.tauri.app/start/prerequisites/) for your operating system.
+
+| Platform | Desktop build dependencies |
+| --- | --- |
+| Windows | Microsoft C++ Build Tools and WebView2 |
+| macOS | Xcode Command Line Tools for desktop development |
+| Linux | WebKitGTK 4.1 and your distribution's development libraries |
+
+## Start the Instrument Deck
+
+Run the following from a normal user account. The first build downloads JavaScript and Rust dependencies. The app creates `aetheris_telemetry.db` in its working directory and starts [background data collection](/telemetry).
+
+```bash
+git clone https://github.com/The-40-Thieves/aetheris-rs.git
+cd aetheris-rs
+npm install
+npm run dev
+```
+
+Keep the terminal open for build and proxy messages. The desktop window uses a native bridge to read system data. Opening `src/index.html` directly bypasses that bridge.
+
+## Check a live reading
+
+1. Find **CPU load** and **Memory**. Wait for the clock to advance and note the idle readings.
+2. Start a familiar local task, such as compiling a small project. Watch the CPU history and memory usage while it runs.
+3. Let the task finish. Compare several samples before and after. The display polls once a second, but slower sensors reuse recent results.
+
+A working CPU display is enough for this first check. A desktop without a battery or a supported GPU can leave other instruments empty. [Check the source of a missing value](/troubleshooting) before changing permissions.
+
+Close the app and stop the dev process when finished. To create a release build from the same checkout, run `npm run build`.
