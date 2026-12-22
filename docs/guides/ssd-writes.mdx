@@ -30,6 +30,8 @@ The app selects the drive with the lowest reported health among entries with an 
 
 For an NVMe drive, each `data_units_written` unit represents 512,000 bytes. If the counter rises from 20,000 to 20,250, the difference is **128,000,000 bytes**. The change includes all writers to that drive during the interval. SATA attributes can use different units, so do not apply the NVMe multiplier to them.
 
+For example, suppose the same drive records 40,000,000 bytes during an equally long idle interval. Subtracting that idle baseline from 128,000,000 bytes gives a rough estimate of 88,000,000 extra bytes during the task. If the idle reading is higher, repeat the comparison before attributing any writes to the task.
+
 ## Read an estimate cautiously
 
 Aetheris uses a measured positive write rate once it has at least seven days of suitable history. With less history it uses 50 GiB per day and marks the estimate `est`. The endurance rating can also come from a generic profile. Treat the date as a projection, never a prediction of the exact failure date.
